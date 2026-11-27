@@ -1,9 +1,10 @@
 name: CampusPush
 
 # 每 20 分钟查一次教务处；也能在网页上点「Run workflow」手动跑
+# 故意避开 :00 / :20 / :40 —— 那是全网最挤的三个点，GitHub 的队列会压很久
 on:
   schedule:
-    - cron: "*/20 * * * *"
+    - cron: "7,27,47 * * * *"
   workflow_dispatch:
 
 permissions:
