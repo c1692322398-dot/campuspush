@@ -1,0 +1,48 @@
+{
+  "channels": {
+    "_说明": "填一个或多个，填了哪个就用哪个，都没填就先在本地打印。",
+    "wecom": "",
+    "serverchan": "",
+    "pushplus": "",
+    "webhook": ""
+  },
+  "sites": [
+    {
+      "id": "jwc-tzgg",
+      "name": "川大教务处·通知公告",
+      "enabled": true,
+      "type": "boda",
+      "url": "https://jwc.scu.edu.cn/tzgg.htm",
+      "include": [],
+      "exclude": [],
+      "title_strip": [
+        "-\\s*四川大学教务处\\s*$",
+        "-\\s*四川大学\\s*$"
+      ],
+      "detail_title": true,
+      "quiet_hours": [
+        "23:30",
+        "07:30"
+      ]
+    },
+    {
+      "id": "example-college",
+      "name": "（示例·默认关闭）学院网站·通知",
+      "enabled": false,
+      "type": "custom",
+      "url": "https://example.edu.cn/tzgg.htm",
+      "pattern": "<a[^>]+href=\"(?P<href>[^\"]+)\"[^>]*>\\s*(?:(?P<date>[0-9]{4}-[0-9]{1,2}-[0-9]{1,2})\\s*)?(?P<title>[^<]{6,})\\s*</a>",
+      "include": [
+        "报名",
+        "考试",
+        "选课",
+        "讲座"
+      ],
+      "exclude": [
+        "公示",
+        "拟推荐"
+      ],
+      "detail_title": false
+    }
+  ]
+}

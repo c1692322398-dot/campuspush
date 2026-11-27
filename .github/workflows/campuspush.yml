@@ -1,0 +1,47 @@
+name: CampusPush
+
+# 每 20 分钟查一次教务处；也能在网页上点「Run workflow」手动跑
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: campuspush
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 注入推送通道（从仓库 Secrets 读，不写进代码）
+        env:
+          WECOM: ${{ secrets.WECOM }}
+          SERVERCHAN: ${{ secrets.SERVERCHAN }}
+          PUSHPLUS: ${{ secrets.PUSHPLUS }}
+        run: python scripts/inject.py
+
+      - name: 检查有没有新通知
+        run: python pusher.py
+
+      - name: 把「已推送过」的清单存回仓库
+        run: |
+          if [ -z "$(git status --porcelain state.json)" ]; then
+            echo "state.json 没变，不用提交"
+            exit 0
+          fi
+          git config user.name  "campus-push-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json
+          git commit -m "state: $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git push
