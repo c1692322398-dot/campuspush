@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "7,27,47 * * * *"
   workflow_dispatch:
+    inputs:
+      test:
+        description: "只发一条测试消息到手机（不检查网页，不动已推送记录）"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -32,7 +37,12 @@ jobs:
           PUSHPLUS: ${{ secrets.PUSHPLUS }}
         run: python scripts/inject.py
 
+      - name: 发一条测试消息（手动勾了 test 才跑）
+        if: ${{ inputs.test }}
+        run: python pusher.py --test
+
       - name: 检查有没有新通知
+        if: ${{ !inputs.test }}
         run: python pusher.py
 
       - name: 把结果写进运行摘要（不点开日志也能看）
