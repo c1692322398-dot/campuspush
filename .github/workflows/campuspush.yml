@@ -34,6 +34,28 @@ jobs:
       - name: 检查有没有新通知
         run: python pusher.py
 
+      - name: 把结果写进运行摘要（不点开日志也能看）
+        if: always()
+        run: |
+          {
+            echo "### CampusPush 本轮结果"
+            echo ""
+            if [ -f log.txt ]; then
+              RESULT=$(grep -o '完成：.*' log.txt | tail -n 1 || true)
+              if [ -n "$RESULT" ]; then echo "**${RESULT}**"; else echo "（这轮没跑到统计那一步）"; fi
+              echo ""
+              echo "<details><summary>完整日志（最后 20 行）</summary>"
+              echo ""
+              echo '```'
+              tail -n 20 log.txt
+              echo '```'
+              echo ""
+              echo "</details>"
+            else
+              echo "没有生成 log.txt —— 前面的步骤就没跑起来，往上翻报错。"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: 把「已推送过」的清单存回仓库
         run: |
           if [ -z "$(git status --porcelain state.json)" ]; then
