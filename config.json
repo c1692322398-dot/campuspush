@@ -23,6 +23,102 @@
       "quiet_hours": [
         "23:30",
         "07:30"
+      ],
+      "exclude_channels": [
+        "pushplus"
+      ]
+    },
+    {
+      "id": "pku-math-zygg",
+      "name": "北大数学学院·重要公告",
+      "enabled": true,
+      "type": "custom",
+      "url": "https://math.pku.edu.cn/zygg/index.htm",
+      "pattern": "<a[^>]+href=\"(?P<href>[^\"]+)\"[^>]*>\\s*<span>\\s*(?P<date>\\d{4}-\\d{2}-\\d{2})\\s*</span>\\s*<h3>\\s*(?P<title>.*?)\\s*</h3>",
+      "include": [],
+      "exclude": [],
+      "title_strip": [
+        "-\\s*北京大学数学科学学院\\s*$"
+      ],
+      "detail_title": true,
+      "quiet_hours": [
+        "23:30",
+        "07:30"
+      ],
+      "channels": [
+        "pushplus"
+      ]
+    },
+    {
+      "id": "pku-math-xyxw",
+      "name": "北大数学学院·学院新闻",
+      "enabled": true,
+      "type": "custom",
+      "url": "https://math.pku.edu.cn/xyxw/index.htm",
+      "pattern": "<a[^>]+href=\"(?P<href>[^\"]+)\"[^>]*>\\s*<span>\\s*(?P<date>\\d{4}-\\d{2}-\\d{2})\\s*</span>\\s*<h3>\\s*(?P<title>.*?)\\s*</h3>",
+      "include": [],
+      "exclude": [],
+      "detail_title": false,
+      "quiet_hours": [
+        "23:30",
+        "07:30"
+      ],
+      "channels": [
+        "pushplus"
+      ]
+    },
+    {
+      "id": "pku-yz-sszs",
+      "name": "北大研招网·硕士招生",
+      "enabled": true,
+      "type": "custom",
+      "url": "https://admission.pku.edu.cn/zsxx/sszs/index.htm",
+      "pattern": "<a[^>]+href=\"(?P<href>[^\"]+)\"[^>]*>\\s*<p class=\"zsxxCont_list_txt[^\"]*\">\\s*(?P<title>.*?)\\s*</p>\\s*<span class=\"zsxxCont_list_time[^\"]*\">\\s*(?P<date>[^<]+?)\\s*</span>",
+      "include": [],
+      "exclude": [],
+      "detail_title": false,
+      "quiet_hours": [
+        "23:30",
+        "07:30"
+      ],
+      "channels": [
+        "pushplus"
+      ]
+    },
+    {
+      "id": "pku-yz-bszs",
+      "name": "北大研招网·博士招生",
+      "enabled": true,
+      "type": "custom",
+      "url": "https://admission.pku.edu.cn/zsxx/bszs/index.htm",
+      "pattern": "<a[^>]+href=\"(?P<href>[^\"]+)\"[^>]*>\\s*<p class=\"zsxxCont_list_txt[^\"]*\">\\s*(?P<title>.*?)\\s*</p>\\s*<span class=\"zsxxCont_list_time[^\"]*\">\\s*(?P<date>[^<]+?)\\s*</span>",
+      "include": [],
+      "exclude": [],
+      "detail_title": false,
+      "quiet_hours": [
+        "23:30",
+        "07:30"
+      ],
+      "channels": [
+        "pushplus"
+      ]
+    },
+    {
+      "id": "pku-yz-xly",
+      "name": "北大研招网·夏令营",
+      "enabled": true,
+      "type": "custom",
+      "url": "https://admission.pku.edu.cn/xly/index.htm",
+      "pattern": "<a[^>]+href=\"(?P<href>[^\"]+)\"[^>]*>\\s*<p class=\"zsxxCont_list_txt[^\"]*\">\\s*(?P<title>.*?)\\s*</p>\\s*<span class=\"zsxxCont_list_time[^\"]*\">\\s*(?P<date>[^<]+?)\\s*</span>",
+      "include": [],
+      "exclude": [],
+      "detail_title": false,
+      "quiet_hours": [
+        "23:30",
+        "07:30"
+      ],
+      "channels": [
+        "pushplus"
       ]
     },
     {

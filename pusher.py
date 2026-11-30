@@ -216,9 +216,34 @@ def push_webhook(url, title, text):
     return True, "自定义 webhook ok"
 
 
-def deliver(cfg, title, md_plain, md_rich):
+def effective_channels(cfg, site=None):
+    """算出这个站该用哪几个渠道。
+
+    站点写了 "channels": [...]      → 只用列出的那几个
+    站点写了 "exclude_channels"     → 从全局里剔掉这几个
+    两样都没写                      → 用全局 channels（老行为，一点不变）
+    """
+    base = cfg.get("channels", {})
+    only = None
+    drop = ()
+    if isinstance(site, dict):
+        only = site.get("channels")
+        drop = site.get("exclude_channels") or ()
+    picked = {}
+    for name, val in base.items():
+        if name.startswith("_") or not val:
+            continue
+        if only is not None and name not in only:
+            continue
+        if name in drop:
+            continue
+        picked[name] = val
+    return picked
+
+
+def deliver(cfg, title, md_plain, md_rich, site=None):
     """按配置把消息发出去；返回 (成功数, 失败数)。"""
-    ch = cfg.get("channels", {})
+    ch = effective_channels(cfg, site)
     ok = fail = 0
     jobs = []
     if ch.get("wecom"):
@@ -389,6 +414,13 @@ def main(argv):
 
         fresh.sort(key=lambda x: x.get("date") or "")
 
+        # 这个站指定的渠道还没填 → 不推，也**不记为已读**，配好之后会自动补推
+        if not effective_channels(cfg, site):
+            wanted = site.get("channels")
+            out("    这个站指定的渠道还没填（%s），这轮先不推"
+                % ("、".join(wanted) if wanted else "全局 channels 全空"))
+            continue
+
         # 列表标题常被截断成「...」，去详情页取全名
         if site.get("detail_title", True):
             for it in fresh[:6]:
@@ -424,7 +456,7 @@ def main(argv):
                 % (site["quiet_hours"][0], site["quiet_hours"][1]))
             continue
 
-        ok, bad = deliver(cfg, title, md_plain, md_rich)
+        ok, bad = deliver(cfg, title, md_plain, md_rich, site)
         push_ok += ok
         push_fail += bad
         entry["seen"] = ([it["url"] for it in fresh] + entry["seen"])[:500]
